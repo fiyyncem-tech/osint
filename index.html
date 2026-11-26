@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>OSINT Intelligence</title>
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root {
+  --bg:#080808;
+  --panel:#111;
+  --panel2:#171717;
+  --red:#ff253f;
+  --grey:#999;
+  --white:#eee;
+  --border:#292929;
+}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+
+header {
+  padding:22px 17px;
+  border-bottom:1px solid var(--border);
+  background:#0b0b0b;
+}
+
+.logo {
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.logo span {
+  color:var(--red);
+}
+
+.subtitle {
+  color:var(--grey);
+  font-size:11px;
+  margin-top:7px;
+  letter-spacing:2px;
+}
+
+.status {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:16px;
+  color:#aaa;
+  font-size:11px;
+}
+
+.dot {
+  width:7px;
+  height:7px;
+  background:#35d889;
+  border-radius:50%;
+  box-shadow:0 0 9px #35d889;
+}
+
+.container {
+  max-width:750px;
+  padding:20px 15px 60px;
+  margin:auto;
+}
+
+.hero {
+  padding:24px 0;
+}
+
+.hero h1 {
+  font-size:29px;
+  line-height:1.2;
+  font-weight:900;
+}
+
+.hero h1 span {
+  color:var(--red);
+}
+
+.hero p {
+  color:#888;
+  font-size:13px;
+  margin-top:12px;
+  line-height:1.7;
+}
+
+.section-title {
+  font-size:11px;
+  color:#777;
+  letter-spacing:2px;
+  margin:23px 0 12px;
+}
+
+.categories {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+}
+
+.category {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:15px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.category:active {
+  border-color:var(--red);
+  background:#201014;
+}
+
+.category.active {
+  border-color:var(--red);
+  background:#1d1013;
+}
+
+.category .icon {
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.category h3 {
+  font-size:13px;
+}
+
+.category p {
+  font-size:10px;
+  color:#777;
+  margin-top:6px;
+}
+
+.search-box {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+  margin-top:14px;
+}
+
+.search-box label {
+  font-size:11px;
+  color:#aaa;
+  display:block;
+  margin-bottom:10px;
+}
+
+input {
+  width:100%;
+  padding:15px;
+  background:#080808;
+  border:1px solid #333;
+  outline:none;
+  border-radius:6px;
+  color:white;
+  font-size:14px;
+}
+
+input:focus {
+  border-color:var(--red);
+}
+
+button {
+  cursor:pointer;
+  border:none;
+  font-weight:bold;
+}
+
+.search-btn {
+  width:100%;
+  margin-top:12px;
+  padding:15px;
+  border-radius:6px;
+  background:var(--red);
+  color:white;
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+.search-btn:active {
+  transform:scale(.98);
+}
+
+.engines {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px;
+}
+
+.engine {
+  padding:9px 12px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  color:#aaa;
+  background:#151515;
+  font-size:11px;
+}
+
+.engine.active {
+  border-color:var(--red);
+  color:white;
+}
+
+.results {
+  margin-top:25px;
+}
+
+.result {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:7px;
+  margin-bottom:9px;
+}
+
+.result h3 {
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.result p {
+  font-size:11px;
+  color:#888;
+  line-height:1.6;
+}
+
+.result a {
+  display:inline-block;
+  color:var(--red);
+  text-decoration:none;
+  font-size:12px;
+  margin-top:12px;
+}
+
+.result a:active {
+  opacity:.6;
+}
+
+.history-item {
+  padding:12px;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+  color:#aaa;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.history-item button {
+  background:none;
+  color:var(--red);
+}
+
+.clear-btn {
+  background:none;
+  color:var(--red);
+  font-size:11px;
+}
+
+.info {
+  margin-top:25px;
+  background:#111;
+  padding:15px;
+  border-left:3px solid var(--red);
+  border-radius:5px;
+  color:#999;
+  font-size:11px;
+  line-height:1.8;
+}
+
+footer {
+  text-align:center;
+  color:#555;
+  font-size:10px;
+  padding:25px;
+  border-top:1px solid var(--border);
+}
+
+@media(min-width:600px) {
+  .categories {
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">OSINT<span> INTEL</span></div>
+  <div class="subtitle">OPEN SOURCE INTELLIGENCE PLATFORM</div>
+  <div class="status">
+    <span class="dot"></span>
+    PUBLIC SEARCH SYSTEM
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="hero">
+    <h1>INTELLIGENCE<br><span>SEARCH CENTRE.</span></h1>
+    <p>
+      Search publicly available information using multiple
+      search engines and trusted intelligence resources.
+    </p>
+  </div>
+
+  <div class="section-title">01 / SELECT SEARCH CATEGORY</div>
+
+  <div class="categories">
+
+    <div class="category active" data-type="username">
+      <div class="icon">⌕</div>
+      <h3>Username</h3>
+      <p>Public profile search</p>
+    </div>
+
+    <div class="category" data-type="phone">
+      <div class="icon">☎</div>
+      <h3>Phone Number</h3>
+      <p>Public number references</p>
+    </div>
+
+    <div class="category" data-type="email">
+      <div class="icon">✉</div>
+      <h3>Email Address</h3>
+      <p>Public email references</p>
+    </div>
+
+    <div class="category" data-type="website">
+      <div class="icon">◎</div>
+      <h3>Website</h3>
+      <p>Domain intelligence</p>
+    </div>
+
+    <div class="category" data-type="scam">
+      <div class="icon">⚠</div>
+      <h3>Scam Intelligence</h3>
+      <p>Public scam reports</p>
+    </div>
+
+    <div class="category" data-type="general">
+      <div class="icon">⌘</div>
+      <h3>General Search</h3>
+      <p>Multi-engine search</p>
+    </div>
+
+  </div>
+
+  <div class="section-title">02 / SEARCH INPUT</div>
+
+  <div class="search-box">
+
+    <label id="inputLabel">ENTER USERNAME</label>
+
+    <input
+      type="text"
+      id="query"
+      placeholder="Enter username..."
+      autocomplete="off"
+    >
+
+    <div class="section-title">SEARCH ENGINE</div>
+
+    <div class="engines">
+      <button class="engine active" data-engine="google">Google</button>
+      <button class="engine" data-engine="bing">Bing</button>
+      <button class="engine" data-engine="duck">DuckDuckGo</button>
+    </div>
+
+    <button class="search-btn" onclick="startSearch()">
+      INITIATE SEARCH →
+    </button>
+
+  </div>
+
+  <div class="results" id="results">
+
+    <div class="section-title">03 / INTELLIGENCE RESOURCES</div>
+
+    <div class="result">
+      <h3>Google Search</h3>
+      <p>Search publicly indexed information.</p>
+      <a href="https://www.google.com/" target="_blank" rel="noopener">OPEN RESOURCE ↗</a>
+    </div>
+
+    <div class="result">
+      <h3>DuckDuckGo</h3>
+      <p>Alternative public web search engine.</p>
+      <a href="https://duckduckgo.com/" target="_blank" rel="noopener">OPEN RESOURCE ↗</a>
+    </div>
+
+  </div>
+
+  <div class="section-title">04 / SEARCH HISTORY</div>
+
+  <div class="search-box">
+    <div id="history">
+      <p style="font-size:11px;color:#777">No search history yet.</p>
+    </div>
+
+    <button class="clear-btn" onclick="clearHistory()">
+      CLEAR HISTORY
+    </button>
+  </div>
+
+  <div class="info">
+    <b style="color:#eee">⚠ RESPONSIBLE OSINT</b><br>
+    This platform only directs searches to public information
+    and third-party resources. Search results are not proof
+    of wrongdoing. Verify information using official sources.
+    Do not use this platform to harass, expose or access
+    another person's private information.
+  </div>
+
+</div>
+
+<footer>
+  OSINT INTELLIGENCE SEARCH CENTRE<br>
+  PUBLIC INFORMATION • RESPONSIBLE RESEARCH
+  <br><br>
+  VERSION 1.0
+</footer>
+
+<script>
+
+let selectedType = "username";
+let selectedEngine = "google";
+
+const labels = {
+  username: "ENTER USERNAME",
+  phone: "ENTER PHONE NUMBER",
+  email: "ENTER EMAIL ADDRESS",
+  website: "ENTER DOMAIN OR WEBSITE",
+  scam: "ENTER SCAM KEYWORD / DOMAIN / NUMBER",
+  general: "ENTER SEARCH QUERY"
+};
+
+const placeholders = {
+  username: "Example: username123",
+  phone: "Example: +60123456789",
+  email: "Example: example@gmail.com",
+  website: "Example: example.com",
+  scam: "Example: suspicious website",
+  general: "What are you searching for?"
+};
+
+document.querySelectorAll(".category").forEach(item => {
+  item.addEventListener("click", () => {
+
+    document.querySelectorAll(".category")
+      .forEach(x => x.classList.remove("active"));
+
+    item.classList.add("active");
+
+    selectedType = item.dataset.type;
+
+    document.getElementById("inputLabel").textContent =
+      labels[selectedType];
+
+    document.getElementById("query").placeholder =
+      placeholders[selectedType];
+
+  });
+});
+
+document.querySelectorAll(".engine").forEach(item => {
+  item.addEventListener("click", () => {
+
+    document.querySelectorAll(".engine")
+      .forEach(x => x.classList.remove("active"));
+
+    item.classList.add("active");
+
+    selectedEngine = item.dataset.engine;
+
+  });
+});
+
+function searchURL(query) {
+
+  const encoded = encodeURIComponent(query);
+
+  if(selectedEngine === "google")
+    return "https://www.google.com/search?q=" + encoded;
+
+  if(selectedEngine === "bing")
+    return "https://www.bing.com/search?q=" + encoded;
+
+  return "https://duckduckgo.com/?q=" + encoded;
+
+}
+
+function getSearches(query) {
+
+  const q = encodeURIComponent(query);
+
+  const results = [];
+
+  if(selectedType === "username") {
+
+    results.push(
+      ["Google username search",
+      "https://www.google.com/search?q=" +
+      encodeURIComponent('"' + query + '"')],
+
+      ["GitHub",
+      "https://github.com/search?q=" + q],
+
+      ["Reddit",
+      "https://www.reddit.com/search/?q=" + q],
+
+      ["TikTok",
+      "https://www.tiktok.com/search?q=" + q]
+    );
+
+  }
+
+  else if(selectedType === "phone") {
+
+    results.push(
+      ["Google public references",
+      "https://www.google.com/search?q=" +
+      encodeURIComponent('"' + query + '"')],
+
+      ["Bing public references",
+      "https://www.bing.com/search?q=" +
+      encodeURIComponent('"' + query + '"')],
+
+      ["Semak Mule (PDRM)",
+      "https://semakmule.rmp.gov.my/"]
+    );
+
+  }
+
+  else if(selectedType === "email") {
+
+    results.push(
+      ["Google exact email search",
+      "https://www.google.com/search?q=" +
+      encodeURIComponent('"' + query + '"')],
+
+      ["Have I Been Pwned",
+      "https://haveibeenpwned.com/"],
+
+      ["Bing",
+      "https://www.bing.com/search?q=" + q]
+    );
+
+  }
+
+  else if(selectedType === "website") {
+
+    const domain = query.trim()
+      .replace(/^https?:\/\//i,"")
+      .split("/")[0];
+
+    const d = encodeURIComponent(domain);
+
+    results.push(
+      ["WHOIS Lookup",
+      "https://lookup.icann.org/en/lookup?name=" + d],
+
+      ["DNS Lookup",
+      "https://dns.google/query?name=" + d],
+
+      ["SSL Labs",
+      "https://www.ssllabs.com/ssltest/analyze.html?d=" + d],
+
+      ["VirusTotal",
+      "https://www.virustotal.com/gui/domain/" + d],
+
+      ["Google Safe Browsing",
+      "https://transparencyreport.google.com/safe-browsing/search?url=" + d]
+    );
+
+  }
+
+  else if(selectedType === "scam") {
+
+    results.push(
+      ["Google scam reports",
+      "https://www.google.com/search?q=" +
+      encodeURIComponent(query + " scam report")],
+
+      ["Semak Mule PDRM",
+      "https://semakmule.rmp.gov.my/"],
+
+      ["CyberSecurity Malaysia",
+      "https://www.cybersecurity.my/"],
+
+      ["NSRC Malaysia",
+      "https://nfcc.jpm.gov.my/"],
+
+      ["Check website reputation",
+      "https://www.virustotal.com/gui/home/search"]
+    );
+
+  }
+
+  else {
+
+    results.push(
+      ["Google",
+      "https://www.google.com/search?q=" + q],
+
+      ["Bing",
+      "https://www.bing.com/search?q=" + q],
+
+      ["DuckDuckGo",
+      "https://duckduckgo.com/?q=" + q]
+    );
+
+  }
+
+  return results;
+
+}
+
+function startSearch() {
+
+  const input = document.getElementById("query");
+
+  const query = input.value.trim();
+
+  if(!query) {
+    alert("Please enter your search query.");
+    input.focus();
+    return;
+  }
+
+  const history = JSON.parse(
+    localStorage.getItem("osint_history") || "[]"
+  );
+
+  history.unshift({
+    query:query,
+    type:selectedType,
+    time:new Date().toLocaleString()
+  });
+
+  localStorage.setItem(
+    "osint_history",
+    JSON.stringify(history.slice(0,30))
+  );
+
+  const results = getSearches(query);
+
+  const container = document.getElementById("results");
+
+  container.innerHTML =
+    '<div class="section-title">SEARCH RESULTS / RESOURCES</div>';
+
+  results.forEach(item => {
+
+    const div = document.createElement("div");
+
+    div.className = "result";
+
+    const title = document.createElement("h3");
+    title.textContent = item[0];
+
+    const description = document.createElement("p");
+    description.textContent =
+      "Open this external resource to perform your search.";
+
+    const link = document.createElement("a");
+    link.href = item[1];
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "OPEN RESOURCE ↗";
+
+    div.append(title,description,link);
+    container.appendChild(div);
+
+  });
+
+  const mainSearch = document.createElement("div");
+  mainSearch.className = "result";
+
+  const mainTitle = document.createElement("h3");
+  mainTitle.textContent = "Selected Search Engine";
+
+  const mainLink = document.createElement("a");
+  mainLink.href = searchURL(query);
+  mainLink.target = "_blank";
+  mainLink.rel = "noopener noreferrer";
+  mainLink.textContent = "SEARCH NOW ↗";
+
+  mainSearch.append(mainTitle,mainLink);
+  container.appendChild(mainSearch);
+
+  renderHistory();
+
+  container.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+}
+
+function renderHistory() {
+
+  const history = JSON.parse(
+    localStorage.getItem("osint_history") || "[]"
+  );
+
+  const container = document.getElementById("history");
+
+  container.innerHTML = "";
+
+  if(!history.length) {
+    container.textContent = "No search history yet.";
+    return;
+  }
+
+  history.forEach(item => {
+
+    const div = document.createElement("div");
+    div.className = "history-item";
+
+    const text = document.createElement("span");
+    text.textContent =
+      item.type.toUpperCase() + " : " + item.query;
+
+    const date = document.createElement("small");
+    date.textContent = item.time;
+
+    div.append(text,date);
+    container.appendChild(div);
+
+  });
+
+}
+
+function clearHistory() {
+
+  if(confirm("Delete all local search history?")) {
+
+    localStorage.removeItem("osint_history");
+
+    renderHistory();
+
+  }
+
+}
+
+document.getElementById("query")
+  .addEventListener("keydown", event => {
+
+    if(event.key === "Enter") {
+      startSearch();
+    }
+
+  });
+
+renderHistory();
+
+</script>
+
+</body>
+</html>
